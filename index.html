@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión Logística - Dirección de Intendencia</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --azul-policial: #1e3a5f;
+        --azul-claro: #2c5282;
+        --dorado: #d4a843;
+        --dorado-oscuro: #b8860b;
+        --gris-fondo: #f8fafc;
+        --blanco: #ffffff;
+        --texto: #1a202c;
+        --texto-claro: #4a5568;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Source Sans Pro", sans-serif;
+        background: var(--gris-fondo);
+        color: var(--texto);
+        min-height: 100vh;
+      }
+
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--azul-policial) 0%,
+          var(--azul-claro) 100%
+        );
+        color: var(--blanco);
+        padding: 40px 60px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 400px;
+        height: 400px;
+        background: var(--dorado);
+        opacity: 0.1;
+        border-radius: 50%;
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .escudo {
+        width: 100px;
+        height: 100px;
+        background: var(--dorado);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--azul-policial);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .header h1 {
+        font-family: "Montserrat", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .header h2 {
+        font-size: 1.2rem;
+        font-weight: 300;
+        opacity: 0.9;
+        margin-top: 5px;
+      }
+
+      .subtitulo {
+        background: var(--dorado);
+        color: var(--azul-policial);
+        padding: 15px 60px;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px;
+      }
+
+      .section-title {
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--azul-policial);
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid var(--dorado);
+        display: inline-block;
+      }
+
+      /* Descripción del Sistema */
+      .descripcion-section {
+        background: var(--blanco);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .descripcion-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .descripcion-texto {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: var(--texto-claro);
+      }
+
+      .descripcion-texto p {
+        margin-bottom: 15px;
+      }
+
+      .descripcion-highlights {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .highlight-item {
+        background: linear-gradient(
+          135deg,
+          var(--azul-policial) 0%,
+          var(--azul-claro) 100%
+        );
+        color: var(--blanco);
+        padding: 20px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .highlight-icon {
+        font-size: 2rem;
+      }
+
+      .highlight-text {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+      }
+
+      /* Flujo principal */
+      .flujo-section {
+        background: var(--blanco);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .flujo-container {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .flujo-step {
+        flex: 1;
+        min-width: 180px;
+        max-width: 200px;
+        text-align: center;
+        position: relative;
+      }
+
+      .flujo-icon {
+        width: 80px;
+        height: 80px;
+        background: var(--azul-policial);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 2rem;
+        color: var(--blanco);
+        box-shadow: 0 8px 25px rgba(30, 58, 95, 0.4);
+        position: relative;
+      }
+
+      .flujo-step:not(:last-child) .flujo-icon::after {
+        content: "→";
+        position: absolute;
+        right: -40px;
+        font-size: 1.5rem;
+        color: var(--dorado);
+      }
+
+      .flujo-title {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--azul-policial);
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .flujo-desc {
+        font-size: 0.85rem;
+        color: var(--texto-claro);
+        line-height: 1.4;
+      }
+
+      /* Roles y permisos */
+      .roles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .rol-card {
+        background: var(--blanco);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        border-left: 5px solid var(--dorado);
+        transition: transform 0.3s ease;
+      }
+
+      .rol-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .rol-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+
+      .rol-icon {
+        width: 50px;
+        height: 50px;
+        background: var(--azul-policial);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      .rol-name {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--azul-policial);
+        font-size: 1.1rem;
+      }
+
+      .rol-permisos {
+        list-style: none;
+      }
+
+      .rol-permisos li {
+        padding: 8px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.9rem;
+        color: var(--texto-claro);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .rol-permisos li::before {
+        content: "✓";
+        color: var(--dorado);
+        font-weight: bold;
+      }
+
+      /* Módulos */
+      .modulos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-top: 20px;
+      }
+
+      .modulo-card {
+        background: linear-gradient(145deg, var(--blanco) 0%, #f1f5f9 100%);
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .modulo-card:hover {
+        border-color: var(--dorado);
+        transform: scale(1.02);
+      }
+
+      .modulo-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--azul-policial);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 2rem;
+      }
+
+      .modulo-title {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--azul-policial);
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .modulo-desc {
+        font-size: 0.9rem;
+        color: var(--texto-claro);
+        line-height: 1.5;
+      }
+
+      .modulo-funciones {
+        margin-top: 15px;
+        text-align: left;
+        font-size: 0.85rem;
+      }
+
+      .modulo-funciones li {
+        padding: 5px 0;
+        color: var(--texto-claro);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .modulo-funciones li::before {
+        content: "•";
+        color: var(--dorado);
+        font-weight: bold;
+      }
+
+      /* Flujo operativo detallado */
+      .flujo-detallado {
+        background: var(--blanco);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .proceso {
+        display: flex;
+        align-items: stretch;
+        margin-bottom: 30px;
+        gap: 0;
+      }
+
+      .proceso-paso {
+        flex: 1;
+        padding: 20px;
+        background: #f8fafc;
+        position: relative;
+        min-height: 120px;
+      }
+
+      .proceso-paso:first-child {
+        border-radius: 10px 0 0 10px;
+      }
+
+      .proceso-paso:last-child {
+        border-radius: 0 10px 10px 0;
+      }
+
+      .proceso-paso:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: -15px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 15px solid transparent;
+        border-left-color: #f8fafc;
+        z-index: 2;
+      }
+
+      .proceso-paso:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 15px solid transparent;
+        border-left-color: var(--blanco);
+        z-index: 1;
+      }
+
+      .proceso-paso.activo {
+        background: var(--azul-policial);
+        color: var(--blanco);
+      }
+
+      .proceso-paso.activo::after {
+        border-left-color: var(--azul-policial);
+      }
+
+      .proceso-num {
+        width: 30px;
+        height: 30px;
+        background: var(--dorado);
+        color: var(--azul-policial);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+      }
+
+      .proceso-titulo {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 5px;
+      }
+
+      .proceso-desc {
+        font-size: 0.8rem;
+        opacity: 0.8;
+      }
+
+      .proceso-label {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--azul-policial);
+        margin-bottom: 15px;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .proceso-label span {
+        background: var(--dorado);
+        color: var(--azul-policial);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+      }
+
+      /* Beneficios */
+      .beneficios {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .beneficio {
+        background: var(--blanco);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+      }
+
+      .beneficio-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .beneficio-titulo {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        color: var(--azul-policial);
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .beneficio-desc {
+        font-size: 0.85rem;
+        color: var(--texto-claro);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--azul-policial);
+        color: var(--blanco);
+        padding: 30px 60px;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .footer p {
+        opacity: 0.8;
+        font-size: 0.9rem;
+      }
+
+      @media print {
+        body {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .container {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .modulos-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .beneficios {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .descripcion-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 30px;
+        }
+        .header h1 {
+          font-size: 1.8rem;
+        }
+        .flujo-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        .flujo-step {
+          max-width: 100%;
+        }
+        .flujo-step:not(:last-child) .flujo-icon::after {
+          content: "↓";
+          right: auto;
+          bottom: -30px;
+          top: auto;
+        }
+        .modulos-grid,
+        .beneficios {
+          grid-template-columns: 1fr;
+        }
+        .proceso {
+          flex-direction: column;
+        }
+        .proceso-paso {
+          border-radius: 10px !important;
+          margin-bottom: 10px;
+        }
+        .proceso-paso::after,
+        .proceso-paso::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header Institucional -->
+    <header class="header">
+      <div class="header-content">
+        <div class="escudo">DI</div>
+        <div>
+          <h1>SISTEMA DE GESTIÓN LOGÍSTICA</h1>
+          <h2>Dirección de Intendencia - Policía de la Provincia</h2>
+        </div>
+      </div>
+    </header>
+    <div class="subtitulo">DIAGRAMA DE FLUJOS Y FUNCIONAMIENTO DEL SISTEMA</div>
+
+    <div class="container">
+      <!-- Descripción del Sistema -->
+      <section class="descripcion-section">
+        <h3 class="section-title">📋 Descripción del Sistema</h3>
+        <div class="descripcion-content">
+          <div class="descripcion-texto">
+            <p>
+              El <strong>Sistema de Gestión Logística</strong> es una plataforma
+              integral diseñada para optimizar y digitalizar todos los procesos
+              de administración de materiales y vestimenta de la Dirección de
+              Intendencia.
+            </p>
+            <p>
+              Permite gestionar el <strong>inventario completo</strong> de
+              artículos, procesar <strong>solicitudes de dependencias</strong> y
+              <strong>recepciones de proveedores</strong>, generar
+              <strong>remitos de entrega</strong> con descuento automático de
+              stock, y mantener una <strong>trazabilidad total</strong> de todos
+              los movimientos mediante el registro de Órdenes de Compra.
+            </p>
+            <p>
+              El sistema cuenta con un
+              <strong>control de acceso por roles</strong>, permitiendo que cada
+              área (Vestimenta, Logística, Dependencias, Proveedores) acceda
+              únicamente a las funciones correspondientes a su responsabilidad.
+            </p>
+          </div>
+          <div class="descripcion-highlights">
+            <div class="highlight-item">
+              <span class="highlight-icon">📦</span>
+              <span class="highlight-text"
+                >Control de Stock en Tiempo Real</span
+              >
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📄</span>
+              <span class="highlight-text"
+                >Trazabilidad por Orden de Compra</span
+              >
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">🔐</span>
+              <span class="highlight-text">Acceso Seguro por Roles</span>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-icon">📊</span>
+              <span class="highlight-text">Reportes y Estadísticas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flujo Principal de Operación -->
+      <section class="flujo-section">
+        <h3 class="section-title">🔄 Flujo Principal de Operación</h3>
+        <div class="flujo-container">
+          <div class="flujo-step">
+            <div class="flujo-icon">🔐</div>
+            <div class="flujo-title">Ingreso</div>
+            <div class="flujo-desc">
+              Usuario ingresa con sus credenciales según su rol asignado
+            </div>
+          </div>
+          <div class="flujo-step">
+            <div class="flujo-icon">📋</div>
+            <div class="flujo-title">Solicitud</div>
+            <div class="flujo-desc">
+              Dependencia o Proveedor genera solicitud de materiales
+            </div>
+          </div>
+          <div class="flujo-step">
+            <div class="flujo-icon">✅</div>
+            <div class="flujo-title">Aprobación</div>
+            <div class="flujo-desc">
+              Vestimenta o Logística revisa y aprueba la solicitud
+            </div>
+          </div>
+          <div class="flujo-step">
+            <div class="flujo-icon">📦</div>
+            <div class="flujo-title">Preparación</div>
+            <div class="flujo-desc">
+              Se prepara el pedido y genera remito de entrega
+            </div>
+          </div>
+          <div class="flujo-step">
+            <div class="flujo-icon">🚚</div>
+            <div class="flujo-title">Entrega</div>
+            <div class="flujo-desc">
+              Entrega con firma y actualización automática del stock
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Módulos del Sistema con funciones -->
+      <section>
+        <h3 class="section-title">📦 Módulos del Sistema</h3>
+        <div class="modulos-grid">
+          <div class="modulo-card">
+            <div class="modulo-icon">📊</div>
+            <div class="modulo-title">Dashboard</div>
+            <div class="modulo-desc">
+              Panel de control con información en tiempo real
+            </div>
+            <ul class="modulo-funciones">
+              <li>Total de artículos y unidades</li>
+              <li>Solicitudes pendientes</li>
+              <li>Remitos del mes</li>
+              <li>Alertas de stock bajo</li>
+              <li>Movimientos del día</li>
+            </ul>
+          </div>
+          <div class="modulo-card">
+            <div class="modulo-icon">🗃️</div>
+            <div class="modulo-title">Stock</div>
+            <div class="modulo-desc">Gestión completa del inventario</div>
+            <ul class="modulo-funciones">
+              <li>Alta de artículos con Orden de Compra</li>
+              <li>Ajustes de cantidad</li>
+              <li>Control por sección (Vest/Log)</li>
+              <li>Historial de movimientos</li>
+              <li>Alertas de stock mínimo</li>
+            </ul>
+          </div>
+          <div class="modulo-card">
+            <div class="modulo-icon">📝</div>
+            <div class="modulo-title">Solicitudes</div>
+            <div class="modulo-desc">Gestión de pedidos y recepciones</div>
+            <ul class="modulo-funciones">
+              <li>Solicitudes de dependencias</li>
+              <li>Recepción de proveedores</li>
+              <li>Flujo de aprobación</li>
+              <li>Número de seguimiento</li>
+              <li>Historial de estados</li>
+            </ul>
+          </div>
+          <div class="modulo-card">
+            <div class="modulo-icon">📄</div>
+            <div class="modulo-title">Remitos</div>
+            <div class="modulo-desc">Documentación de entregas</div>
+            <ul class="modulo-funciones">
+              <li>Generación de remitos</li>
+              <li>Descuento automático de stock</li>
+              <li>Datos del receptor</li>
+              <li>Firma digital</li>
+              <li>Impresión de comprobantes</li>
+            </ul>
+          </div>
+          <div class="modulo-card">
+            <div class="modulo-icon">✉️</div>
+            <div class="modulo-title">Mensajería</div>
+            <div class="modulo-desc">Comunicación interna</div>
+            <ul class="modulo-funciones">
+              <li>Bandeja de entrada</li>
+              <li>Mensajes enviados</li>
+              <li>Notificaciones automáticas</li>
+              <li>Mensajes por rol</li>
+              <li>Archivo de mensajes</li>
+            </ul>
+          </div>
+          <div class="modulo-card">
+            <div class="modulo-icon">👥</div>
+            <div class="modulo-title">Usuarios</div>
+            <div class="modulo-desc">Administración de accesos</div>
+            <ul class="modulo-funciones">
+              <li>Alta de usuarios</li>
+              <li>Asignación de roles</li>
+              <li>Bloqueo/Activación</li>
+              <li>Reseteo de contraseña</li>
+              <li>Historial de accesos</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roles y Permisos -->
+      <section style="margin-top: 40px">
+        <h3 class="section-title">👤 Roles y Permisos</h3>
+        <div class="roles-grid">
+          <div class="rol-card">
+            <div class="rol-header">
+              <div class="rol-icon">⚙️</div>
+              <div class="rol-name">ADMINISTRADOR</div>
+            </div>
+            <ul class="rol-permisos">
+              <li>Gestión completa de usuarios</li>
+              <li>Ver estadísticas globales</li>
+              <li>Aprobar todas las solicitudes</li>
+              <li>Gestión de categorías</li>
+              <li>Acceso a reportes</li>
+            </ul>
+          </div>
+          <div class="rol-card">
+            <div class="rol-header">
+              <div class="rol-icon">👔</div>
+              <div class="rol-name">VESTIMENTA</div>
+            </div>
+            <ul class="rol-permisos">
+              <li>Gestión de stock de vestimenta</li>
+              <li>Aprobar solicitudes de su sección</li>
+              <li>Generar remitos de vestimenta</li>
+              <li>Control de talles y uniformes</li>
+              <li>Recepción de proveedores</li>
+            </ul>
+          </div>
+          <div class="rol-card">
+            <div class="rol-header">
+              <div class="rol-icon">🔧</div>
+              <div class="rol-name">LOGÍSTICA</div>
+            </div>
+            <ul class="rol-permisos">
+              <li>Gestión de stock de logística</li>
+              <li>Aprobar solicitudes de su sección</li>
+              <li>Generar remitos de materiales</li>
+              <li>Control de insumos</li>
+              <li>Recepción de proveedores</li>
+            </ul>
+          </div>
+          <div class="rol-card">
+            <div class="rol-header">
+              <div class="rol-icon">🏢</div>
+              <div class="rol-name">TERCEROS (Dependencias)</div>
+            </div>
+            <ul class="rol-permisos">
+              <li>Crear solicitudes de materiales</li>
+              <li>Ver estado de sus pedidos</li>
+              <li>Recibir notificaciones</li>
+              <li>Firmar recepción de entregas</li>
+              <li>Consultar historial</li>
+            </ul>
+          </div>
+          <div class="rol-card">
+            <div class="rol-header">
+              <div class="rol-icon">🚛</div>
+              <div class="rol-name">PROVEEDOR</div>
+            </div>
+            <ul class="rol-permisos">
+              <li>Registrar entregas</li>
+              <li>Cargar número de Orden de Compra</li>
+              <li>Ver historial de entregas</li>
+              <li>Recibir notificaciones</li>
+              <li>Consultar estado de recepciones</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flujos Operativos Detallados -->
+      <section class="flujo-detallado" style="margin-top: 40px">
+        <h3 class="section-title">⚡ Flujos Operativos Detallados</h3>
+
+        <div class="proceso-label">
+          <span>FLUJO 1</span> Solicitud de Dependencias (Terceros)
+        </div>
+        <div class="proceso">
+          <div class="proceso-paso">
+            <div class="proceso-num">1</div>
+            <div class="proceso-titulo">Solicitud</div>
+            <div class="proceso-desc">
+              Dependencia crea solicitud indicando artículos y cantidades
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">2</div>
+            <div class="proceso-titulo">Notificación</div>
+            <div class="proceso-desc">
+              Sistema notifica a Vestimenta o Logística según corresponda
+            </div>
+          </div>
+          <div class="proceso-paso activo">
+            <div class="proceso-num">3</div>
+            <div class="proceso-titulo">Aprobación</div>
+            <div class="proceso-desc">
+              Se revisa disponibilidad y se aprueba o rechaza
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">4</div>
+            <div class="proceso-titulo">Remito</div>
+            <div class="proceso-desc">
+              Se genera remito con datos del receptor
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">5</div>
+            <div class="proceso-titulo">Entrega</div>
+            <div class="proceso-desc">
+              Firma de recepción y descuento automático de stock
+            </div>
+          </div>
+        </div>
+
+        <div class="proceso-label" style="margin-top: 30px">
+          <span>FLUJO 2</span> Recepción de Proveedor (Ingreso de Stock)
+        </div>
+        <div class="proceso">
+          <div class="proceso-paso">
+            <div class="proceso-num">1</div>
+            <div class="proceso-titulo">Registro</div>
+            <div class="proceso-desc">
+              Proveedor registra entrega con Nro. de Orden de Compra
+            </div>
+          </div>
+          <div class="proceso-paso activo">
+            <div class="proceso-num">2</div>
+            <div class="proceso-titulo">Verificación</div>
+            <div class="proceso-desc">
+              Control de cantidad, calidad y documentación
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">3</div>
+            <div class="proceso-titulo">Confirmación</div>
+            <div class="proceso-desc">
+              Vestimenta o Logística confirma la recepción
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">4</div>
+            <div class="proceso-titulo">Alta Stock</div>
+            <div class="proceso-desc">
+              Actualización automática del inventario con trazabilidad
+            </div>
+          </div>
+        </div>
+
+        <div class="proceso-label" style="margin-top: 30px">
+          <span>FLUJO 3</span> Ajuste de Stock (Inventario)
+        </div>
+        <div class="proceso">
+          <div class="proceso-paso">
+            <div class="proceso-num">1</div>
+            <div class="proceso-titulo">Detección</div>
+            <div class="proceso-desc">
+              Se detecta diferencia en inventario físico vs sistema
+            </div>
+          </div>
+          <div class="proceso-paso activo">
+            <div class="proceso-num">2</div>
+            <div class="proceso-titulo">Ajuste</div>
+            <div class="proceso-desc">
+              Se registra ajuste con motivo obligatorio
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">3</div>
+            <div class="proceso-titulo">Registro</div>
+            <div class="proceso-desc">
+              Sistema guarda movimiento y usuario responsable
+            </div>
+          </div>
+          <div class="proceso-paso">
+            <div class="proceso-num">4</div>
+            <div class="proceso-titulo">Auditoría</div>
+            <div class="proceso-desc">
+              Queda disponible en historial para control
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beneficios -->
+      <section style="margin-top: 40px">
+        <h3 class="section-title">✨ Beneficios del Sistema</h3>
+        <div class="beneficios">
+          <div class="beneficio">
+            <div class="beneficio-icon">⏱️</div>
+            <div class="beneficio-titulo">Eficiencia</div>
+            <div class="beneficio-desc">
+              Reducción significativa en tiempos de gestión y búsqueda de
+              información
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="beneficio-icon">📈</div>
+            <div class="beneficio-titulo">Trazabilidad</div>
+            <div class="beneficio-desc">
+              Seguimiento completo de cada artículo desde su ingreso hasta la
+              entrega
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="beneficio-icon">🔒</div>
+            <div class="beneficio-titulo">Control</div>
+            <div class="beneficio-desc">
+              Acceso diferenciado por roles y registro de todas las operaciones
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="beneficio-icon">📱</div>
+            <div class="beneficio-titulo">Accesibilidad</div>
+            <div class="beneficio-desc">
+              Acceso desde cualquier dispositivo con conexión a la red
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>
+        <strong>Sistema de Gestión Logística</strong> - Dirección de Intendencia
+      </p>
+      <p style="margin-top: 10px">Versión 1.0 • 2026</p>
+    </footer>
+  </body>
+</html>
